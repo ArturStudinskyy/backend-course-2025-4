@@ -32,14 +32,16 @@ fs.access(input)
 
         // Формування результату
         const result = {
-          weather_data: filtered.map(r => {
-            const record = {
-              rainfall: r.Rainfall,
-              pressure3pm: r.Pressure3pm
+          weather_data: {
+            record: filtered.map(r => {
+              const record = {
+                rainfall: r.Rainfall,
+                pressure3pm: r.Pressure3pm
             };
             if (humidity) record.humidity = r.Humidity3pm;
             return record;
           })
+         }
         };
 
         // Перетворення в XML
